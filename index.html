@@ -1,36 +1,102 @@
-<!DOCTYPE html>
-<html>
+<!DOCTYPE html><html lang="es">
 <head>
-<title>Archivo del Ajedrez</title>
 <meta charset="UTF-8">
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archivos privados del Reino</title><style>
 body{
-background:black;
-color:white;
-font-family:Georgia,serif;
-text-align:center;
-padding-top:100px;
+    background:#000;
+    color:#00ff88;
+    font-family:Consolas, monospace;
+    margin:0;
+    padding:30px;
 }
 
-h1{
-color:#d4af37;
+#terminal{
+    max-width:900px;
+    margin:auto;
+    white-space:pre-wrap;
+    line-height:1.8;
 }
-</style>
-</head>
 
-<body>
+.final{
+    color:#ff5555;
+    font-weight:bold;
+}
 
-<h1>Área Alfil c8 ♝</h1>
+.bishop{
+    color:#ffd700;
+    font-size:1.3em;
+}
 
-<p>Área-ubicación...</p>
+.cursor{
+    animation:blink .8s infinite;
+}
 
-<p>Información del modelo…</p> 
-  
-<p>⚠ Acceso denegado ⚠</p>
+@keyframes blink{
+    50%{opacity:0;}
+}
+</style></head><body><div id="terminal"></div><script>
 
-<p>No eres miembro</p>
+const mensajes = [
+"⚜ SISTEMA DE VERIFICACIÓN ⚜",
+"",
+"Conectando...",
+"Acceso concedido.",
+"",
+"Consultando partidas...",
+"Consultando modelo...",
+"Analizando aperturas...",
+"Buscando...",
+"",
+"Ac8...",
+"",
+"♝ ALFIL c8 ACTIVADO ♝",
+"",
+"Escaneando identidad...",
+"Verificando ubicación...",
+"",
+"RESULTADO",
+"",
+"❌ ACCESO DENEGADO ❌",
+"",
+"No eres el Rey del Ajedrez.",
+"",
+"No eres Re8, Dd8, Cb8, Ta8.",
+"",
+"— Alfil c8",
+"Este no es tu sitio"
+];
 
-<p>No eres el Rey del ajedrez</p>
+const terminal = document.getElementById("terminal");
 
-</body>
+let linea = 0;
+
+function escribirLinea(){
+    if(linea < mensajes.length){
+
+        terminal.innerHTML += mensajes[linea] + "\\n";
+
+        window.scrollTo(
+            0,
+            document.body.scrollHeight
+        );
+
+        linea++;
+
+        let tiempo = 400;
+
+        if(
+            mensajes[linea-1].includes("ACTIVADO") ||
+            mensajes[linea-1].includes("DENEGADO")
+        ){
+            tiempo = 1200;
+        }
+
+        setTimeout(escribirLinea, tiempo);
+    }
+}
+
+setTimeout(escribirLinea,1000);
+
+</script></body>
 </html>
